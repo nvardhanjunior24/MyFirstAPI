@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat akun</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Lapisan video latar -->
+    <video class="bg-video" autoplay loop muted playsinline>
+        <source src="../assets/video/nexus-tech-loop-1080p.mp4" type="video/mp4">
+    </video>
+
+    <!-- Lapisan gelap tipis agar teks mudah dibaca -->
+    <div class="bg-veil" aria-hidden="true"></div>
+
+    <main>
+        <section class="login-card" aria-labelledby="register-title">
+            <header class="auth-header">
+                <h1 id="register-title">Buat Akun</h1>
+                <p class="subtitle">Gunakan username, email, dan kata sandi untuk mendaftar</p>
+            </header>
+
+            <form id="register-form" class="auth-form" novalidate>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input 
+                        id="username" 
+                        name="username" 
+                        type="text" 
+                        autocomplete="username"
+                        placeholder="contoh: ardan_dev"
+                        required
+                    />
+                </div>
+                
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input 
+                        id="email" 
+                        name="email" 
+                        type="email" 
+                        autocomplete="email"
+                        placeholder="contoh@email.com"
+                        required
+                    />
+                </div>
+
+                <div class="field">
+                    <label for="phone">
+                        No. HP
+                        <span class="optional">(opsional)</span>
+                    </label>
+                    <input 
+                        id="phone" 
+                        name="phone" 
+                        type="tel" 
+                        autocomplete="tel"
+                        placeholder="08xxxxxxxxxx"
+                    />
+                </div>
+
+                <div class="field">
+                    <label for="password">Kata Sandi</label>
+                    <div class="password-box">
+                        <input 
+                            id="password" 
+                            name="password" 
+                            type="password" 
+                            autocomplete="new-password"
+                            placeholder="Masukkan kata sandi"
+                            required
+                        />
+                        <button 
+                            id="toggle-password"
+                            class="toggle-btn" 
+                            type="button"
+                            aria-label="Tampilkan atau sembunyikan kata sandi"
+                            >
+                            lihat
+                        </button>
+                    </div>
+                </div>
+                
+                <p id="form-status" class="status-msg" role="status" aria-live="polite"></p>
+                <button id="submit-btn" type="submit" class="submit-btn">Buat akun</button>
+            </form>
+            
+            <p class="register-hint">
+                Sudah punya akun?
+                <a href="index.html">Masuk</a>
+            </p>
+        </section>
+    </main>
+    
+
+    <script src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk akun</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Lapisan video latar -->
+    <video class="bg-video" autoplay loop muted playsinline>
+        <source src="../assets/video/nexus-tech-loop-1080p.mp4" type="video/mp4">
+    </video>
+
+    <!-- Lapisan gelap tipis agar teks mudah dibaca -->
+    <div class="bg-veil" aria-hidden="true"></div>
+
+    <!-- Kartu login di tengah -->
+    <main class="login-wrapper">
+        <section class="login-card" aria-labelledby="login-title">
+            <h1 id="login-title">Masuk</h1>
+            <p class="subtitle">Gunakan username, Email, atau nomor HP Anda</p>
+
+            <form id="login-form" novalidate>
+                <div class="field">
+                    <label for="identifier">Username, Email, atau No. HP</label>
+                    <input 
+                        id="identifier"
+                        type="text"
+                        name="identifier"
+                        autocomplete="username"
+                        placeholder="contohemail@example.com atau 08xxxxxxxxxx"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="password">Kata Sandi</label>
+                    <div class="password-box">
+                        <input 
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Masukkan kata sandi"
+                            required
+                        >
+                        <button type="button" id="toggle-password" class="toggle-btn">lihat</button>
+                    </div>
+                </div>
+                
+                <!-- Area pesan status (validasi / error / info) -->
+                <p id="form-status" class="status-msg" role="status" aria-live="polite"></p>
+
+                <button type="submit" id="submit-btn" class="submit-btn">Masuk</button>
+            </form>
+
+            <p class="register-hint">
+                Belum punya akun?
+                <a href="register.html">Buat akun</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

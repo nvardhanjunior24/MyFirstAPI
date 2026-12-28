@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Lapisan video latar -->
+    <video class="bg-video" autoplay loop muted playsinline>
+        <source src="../assets/video/nexus-tech-loop-1080p.mp4" type="video/mp4">
+    </video>
+
+    <!-- Lapisan gelap -->
+     <div class="bg-veil" aria-hidden="true"></div>
+
+    <!-- navbar -->
+    <header class="topbar">
+        <div class="brand-group">
+            <span class="brand-name">MyFirstAPI</span>
+            <span class="role-badge">Admin</span>
+        </div>
+        <button type="button" id="logout-btn" class="logout-btn">Keluar</button>
+    </header>
+
+    <main class="page-wrapper">
+        <section class="welcome-card" aria-labelledby="admin-title">
+            <h1 id="admin-title">Dashboard Admin</h1>
+            <p class="subtitle">Panel pengelolaan akun dan akses pengguna.</p>
+
+            <div class="info-box">
+                <p>
+                    <strong>Status sesi:</strong>
+                    <span id="session-info">Memeriksa sesi...</span>
+                </p>
+            </div>
+
+            <div class="info-box">
+                <p>
+                    <strong>Daftar pengguna:</strong>
+                    <span id="admin-status" class="status-msg">Menunggu endpoint admin.</span>
+                </p>
+                <p>
+                    <span id="admin-action-status" class="status-msg"></span>
+                </p>
+                <div class="table-wrap">
+                    <table aria-label="Daftar Pengguna">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Akun</th>
+                                <th>No. HP</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Hapus Akun</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="field">
+                <button type="button" id="refresh-users-btn" class="submit-btn">Muat Ulang Data</button>
+            </div>
+        </section>
+    </main>
+    
+    <script src="admin.js"></script>
+</body>
+</html>

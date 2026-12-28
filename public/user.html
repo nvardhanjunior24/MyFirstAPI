@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda User - MyFirstAPI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Lapisan video latar -->
+    <video class="bg-video" autoplay loop muted playsinline>
+        <source src="../assets/video/nexus-tech-loop-1080p.mp4" type="video/mp4">
+    </video>
+
+    <!-- Lapisan gelap tipis agar teks mudah dibaca -->
+    <div class="bg-veil" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <header class="topbar">
+        <div class="brand-group">
+            <span class="brand-name">MyFirstAPI</span>
+            <span class="role-badge">User</span>
+        </div>
+        <button type="button" id="logout-btn" class="logout-btn">Keluar</button>
+    </header>
+
+    <!-- Konten sambutan -->
+    <main class="page-wrapper">
+        <section class="welcome-card" aria-labelledby="welcome-title">
+            <h1 id="welcome-title">Selamat datang di website ini</h1>
+            <p class="subtitle">Anda berhasil login dengan akun User.</p>
+            
+            <div class="info-box">
+                <p>
+                    <strong>Status sesi:</strong>
+                    <span id="session-info">Mode tampilan awal (belum terhubung ke server)</span>
+                </p>
+            </div>
+        </section>
+    </main>
+    <script>
+        // pemanggilan elemen HTML
+        const logoutBtn = document.getElementById("logout-btn")
+        const sessionInfo = document.getElementById("session-info")
+
+        const rawUser = sessionStorage.getItem("myfirstapi_user")
+        
+        if (!rawUser) {
+            window.location.href = "index.html"
+        } else {
+            try {
+                const user = JSON.parse(rawUser)
+
+                if (user.role === "admin") {
+                    window.location.href = "admin.html"
+                } else {
+                    const label = user.username || user.email || "User"
+                    sessionInfo.textContent = `Masuk sebagai ${label} (${user.role || "user"})`
+                }
+            } catch(err) {
+                console.error("Data sesi tidak valid: ", err)
+                sessionStorage.removeItem("myfirstapi_user")
+                window.location.href = "index.html"
+            }
+        }
+
+        logoutBtn.addEventListener("click", async function () {
+            try {
+                await fetch("/api/logout", {
+                    method: "POST"
+                })
+            } catch (err) {
+                console.error("Gagal logout di server:", err)
+            } finally {
+                sessionStorage.removeItem("myfirstapi_user")
+                sessionStorage.removeItem("myfirstapi_role")
+                window.location.href = "index.html"
+            }
+        })
+    </script>
+</body>
+</html>

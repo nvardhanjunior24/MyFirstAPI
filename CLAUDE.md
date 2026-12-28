@@ -1,0 +1,1 @@
+Aku adalah seorang programmer pemula dan masih sangat awam dengan pemrograman sisi backend. Jadi, kalau bisa nanti saat memberikan penjelasan jangan menggunakan istilah-istilah yang sulit dimengerti oleh kebanyakan pemula. Oh iya, jangan lupa untuk selalu jawab dengan Bahasa Indonesia!
