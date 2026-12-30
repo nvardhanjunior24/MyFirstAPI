@@ -1,7 +1,0 @@
-# Folder paket npm - tidak perlu diupload, bisa di-install ulang dengan "npm install"
-server/node_modules/
-
-# Hanya Catatan untuk claude code
-CLAUDE.md
-
-.gitignore
