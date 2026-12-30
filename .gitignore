@@ -3,3 +3,5 @@ server/node_modules/
 
 # Hanya Catatan untuk claude code
 CLAUDE.md
+
+.gitignore
