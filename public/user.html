@@ -38,43 +38,57 @@
             </div>
         </section>
     </main>
+    
+    <script src="session.js"></script>
     <script>
         // pemanggilan elemen HTML
         const logoutBtn = document.getElementById("logout-btn")
         const sessionInfo = document.getElementById("session-info")
 
-        const rawUser = sessionStorage.getItem("myfirstapi_user")
-        
-        if (!rawUser) {
-            window.location.href = "index.html"
-        } else {
+        async function periksaSesi() {
             try {
-                const user = JSON.parse(rawUser)
+                const response = await fetch("/api/me", {
+                    credentials: "include"
+                })
+
+                if (cekError401(response)) {
+                    return
+                }
+
+                const data = await response.json().catch(() => ({}))
+                if (!response.ok) {
+                    sessionInfo.textContent = data.message || "Gagal memeriksa sesi."
+                    return
+                }
+
+                const user = data.user
 
                 if (user.role === "admin") {
-                    window.location.href = "admin.html"
-                } else {
-                    const label = user.username || user.email || "User"
-                    sessionInfo.textContent = `Masuk sebagai ${label} (${user.role || "user"})`
+                    window.location.replace("admin.html")
+                    return
                 }
-            } catch(err) {
-                console.error("Data sesi tidak valid: ", err)
-                sessionStorage.removeItem("myfirstapi_user")
-                window.location.href = "index.html"
+
+                sessionStorage.setItem("myfirstapi_user", JSON.stringify(user))
+                sessionInfo.textContent =
+                    `Masuk sebagai ${user.username || user.email} (${user.role || "user"})`
+            } catch (err) {
+                console.error("Gagal memeriksa sesi:", err)
+                sessionInfo.textContent = "Tidak dapat terhubung ke server."
             }
         }
+
+        periksaSesi()
 
         logoutBtn.addEventListener("click", async function () {
             try {
                 await fetch("/api/logout", {
-                    method: "POST"
+                    method: "POST",
+                    credentials: "include"
                 })
             } catch (err) {
                 console.error("Gagal logout di server:", err)
             } finally {
-                sessionStorage.removeItem("myfirstapi_user")
-                sessionStorage.removeItem("myfirstapi_role")
-                window.location.href = "index.html"
+                alihkanKeLogin()
             }
         })
     </script>

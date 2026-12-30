@@ -5,26 +5,35 @@ const usersList = document.getElementById("users-list")
 const refreshUsersBtn = document.getElementById("refresh-users-btn")
 const adminActionStatus = document.getElementById("admin-action-status")
 
-const rawUser = sessionStorage.getItem("myfirstapi_user")
-let currentUser = null
-
-if (!rawUser) {
-    window.location.href = "index.html"
-} else {
+async function periksaSesiAdmin() {
     try {
-        currentUser = JSON.parse(rawUser)
+        const response = await fetch("/api/me", {
+            credentials: "include"
+        })
+
+        if (cekError401(response)) {
+            return
+        }
+
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok) {
+            sessionInfo.textContent = data.message || "Gagal memeriksa sesi."
+            return
+        }
+
+        currentUser = data.user
 
         if (currentUser.role !== "admin") {
-            window.location.href = "user.html"
-        } else {
-            const label = currentUser.username || currentUser.email || "Admin"
-            sessionInfo.textContent = `Masuk sebagai ${label} (${currentUser.role})`
+            window.location.replace("user.html")
+            return
         }
+
+        const label = currentUser.username || currentUser.email || "Admin"
+        sessionInfo.textContent = `Masuk sebagai ${label} (${currentUser.role})`
+        await loadUsers()
     } catch (err) {
-        console.error("Data sesi tidak valid:", err)
-        sessionStorage.removeItem("myfirstapi_user")
-        sessionStorage.removeItem("myfirstapi_role")
-        window.location.href = "index.html"
+        console.error("Gagal memeriksa sesi admin:", err)
+        sessionInfo.textContent = "Tidak dapat terhubung ke server."
     }
 }
 
@@ -60,10 +69,8 @@ async function handleAdminMutation(url, method, payload, successFallback) {
 
         if (!response.ok) {
             setActionStatus(data.message || "Aksi admin gagal.", "error")
-            if (response.status === 401) {
-                sessionStorage.removeItem("myfirstapi_user")
-                sessionStorage.removeItem("myfirstapi_role")
-                window.location.href = "index.html"
+            if (cekError401(response)) {
+                return
             }
             return
         }
@@ -132,9 +139,12 @@ function renderUsers(users) {
 }
 
 async function loadUsers () {
-    if (!currentUser || currentUser.role !== "admin") 
+    if (!currentUser || currentUser.role !== "admin") {
+        adminStatus.textContent = "Silakan login sebagai admin terlebih dahulu."
+        adminStatus.className = "status-msg error" 
         return
-
+    }
+    
     adminStatus.textContent = "Memuat daftar pengguna..."
     adminStatus.className = "status-msg"
     usersList.textContent = ""
@@ -142,6 +152,10 @@ async function loadUsers () {
     try {
         const response = await fetch("/api/admin/users", {credentials: "include"})
         const data = await response.json().catch(() => ({}))
+
+        if (cekError401(response)) {
+            return
+        }
 
         if (!response.ok) {
             adminStatus.textContent = data.message || "Endpoint admin belum tersedia"
@@ -226,4 +240,4 @@ logoutBtn.addEventListener("click", async function () {
     }
 })
 
-loadUsers()
+periksaSesiAdmin()

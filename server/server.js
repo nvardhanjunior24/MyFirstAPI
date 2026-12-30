@@ -1,3 +1,6 @@
+// Sebelum menjalankan Server jangan lupa install Folder paket bawaan npm,
+// Bisa di-install dengan mengetik "npm install" di terminal
+
 const path = require("path")
 const express = require("express")
 const bcrypt = require("bcryptjs")
@@ -31,6 +34,45 @@ function createSession(user) {
     sessions.set(token, { userId: user.id, expiresAt: Date.now() + 1000 * 60 * 60 * 4})
     return token
 }
+
+async function requireSession(req, res, next) {
+    const token = parseCookie(req)[SESSION_COOKIE]
+    const session = token ? sessions.get(token) : null
+
+    if (!session || session.expiresAt < Date.now()) {
+        if (token) sessions.delete(token)
+        return res.status(401).json({
+            message: "Sesi tidak valid atau sudah berakhir."
+        })
+    }
+
+    try {
+        const [rows] = await db.execute(
+            "SELECT id, username, email, phone, role, status " +
+            "FROM users WHERE id = ? LIMIT 1",
+            [session.userId]
+        )
+        const user = rows[0]
+
+        if (!user || user.status !== "active") {
+            return res.status(401).json({
+                message: "Akun tidak aktif atau tidak ditemukan."
+            })
+        }
+
+        req.user = user
+        next()
+    } catch (error) {
+        console.error("requireSession DB error:", error)
+        return res.status(500).json({
+            message: "Gagal memverifikasi sesi."
+        })
+    }
+}
+
+app.get("/api/me", requireSession, (req, res) => {
+    return res.status(200).json({ user: req.user })
+})
 
 async function requireAdmin(req, res, next) {
     const cookies = parseCookie(req)
